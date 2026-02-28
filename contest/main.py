@@ -1,5 +1,6 @@
 def create_phone_number(lst: list) -> str:
-    return f"({lst[0]}{lst[1]}{lst[2]}) {lst[3]}{lst[4]}{lst[5]}-{lst[6]}{lst[7]}{lst[8]}{lst[9]}"
+    number = f"({lst[0]}{lst[1]}{lst[2]}) {lst[3]}{lst[4]}{lst[5]}-{lst[6]}{lst[7]}{lst[8]}{lst[9]}"
+    return number
 
 def duplicate_encode(text: str) -> str:
     text_lower = text.lower()
@@ -12,24 +13,34 @@ def duplicate_encode(text: str) -> str:
     return result
 
 def is_valid_walk(walk: list) -> bool:
-    if len(walk) !=10:
+    if len(walk) != 10:
         return False
     x = y = 0
     for position in walk:
         match position:
-        case 'north':
-        y += 1
-        case 'south':
-        y -= 1
-        case 'east':
-        x += 1
-        case 'west':
-        x -= 1
+            case 'n':
+                y += 1
+            case 's':
+                y -= 1
+            case 'e':
+                x += 1
+            case 'w':
+                x -= 1
+
     return x == 0 and y == 0
 
 def move_zeros(lst: list) -> list:
-    """Решение для Задачи 4"""
-    pass
+    list = []
+    zero = 0
+    for num in lst:
+        if num == 0:
+            zero += 1
+        else:
+            list.append(num)
+    for i in range(zero):
+        list.append(0)
+    return list
+
 
 def find_uniq(lst: list):
     for number in lst:
